@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessoria | Atraso na Entrega do Imóvel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --preto: #111010;
+    --grafite: #1e1d1d;
+    --ouro: #b8953f;
+    --ouro-claro: #d4b062;
+    --creme: #f4f0e8;
+    --branco: #fafaf8;
+    --cinza: #8a8680;
+    --cinza-claro: #e8e5e0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--branco);
+    color: var(--preto);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(17,16,16,0.96);
+    backdrop-filter: blur(12px);
+    padding: 0 80px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(184,149,63,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--creme);
+    letter-spacing: 0.04em;
+  }
+
+  .nav-logo span { color: var(--ouro); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ouro); }
+
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--preto) !important;
+    background: var(--ouro);
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--ouro-claro) !important; color: var(--preto) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--grafite);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 80px 80px;
+  }
+
+  /* textura sutil */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* linhas decorativas verticais */
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 80px;
+  }
+
+  .hero-grid-lines span {
+    width: 1px;
+    background: rgba(184,149,63,0.06);
+    height: 100%;
+  }
+
+  /* elemento geométrico decorativo */
+  .hero-ornament {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 480px;
+    height: 480px;
+    border: 1px solid rgba(184,149,63,0.12);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-ornament::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border: 1px solid rgba(184,149,63,0.08);
+    border-radius: 50%;
+  }
+
+  .hero-ornament::after {
+    content: '';
+    position: absolute;
+    inset: 80px;
+    border: 1px solid rgba(184,149,63,0.05);
+    border-radius: 50%;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.1s forwards;
+  }
+
+  .hero-eyebrow-line {
+    width: 40px;
+    height: 1px;
+    background: var(--ouro);
+  }
+
+  .hero-eyebrow-text {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ouro);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 90px);
+    font-weight: 300;
+    line-height: 1.02;
+    color: var(--creme);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.25s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--ouro);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(244,240,232,0.5);
+    max-width: 520px;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ouro);
+    color: var(--preto);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.25s;
+  }
+
+  .btn-primary:hover { background: var(--ouro-claro); transform: translateY(-2px); }
+
+  .btn-secondary {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(244,240,232,0.5);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    border-bottom: 1px solid rgba(244,240,232,0.2);
+    padding-bottom: 2px;
+  }
+
+  .btn-secondary:hover { color: var(--ouro); border-color: var(--ouro); }
+
+  /* contador animado */
+  .hero-stats {
+    position: absolute;
+    bottom: 60px;
+    right: 80px;
+    display: flex;
+    gap: 2px;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,149,63,0.15);
+    padding: 24px 32px;
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    color: var(--ouro);
+    line-height: 1;
+    display: block;
+  }
+
+  .hero-stat-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.35);
+    display: block;
+    margin-top: 6px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── FAIXA DESTAQUE ─── */
+  .faixa {
+    background: var(--ouro);
+    padding: 0 80px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .faixa-inner {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .faixa-bloco {
+    flex: 1;
+    padding: 40px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .faixa-bloco + .faixa-bloco {
+    border-left: 1px solid rgba(17,16,16,0.15);
+    padding-left: 48px;
+    margin-left: 48px;
+  }
+
+  .faixa-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .faixa-texto strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--preto);
+    margin-bottom: 4px;
+  }
+
+  .faixa-texto span {
+    font-size: 13px;
+    color: rgba(17,16,16,0.65);
+  }
+
+  /* ─── SEÇÃO COMPARTILHADA ─── */
+  .section { padding: 110px 80px; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .tag-line {
+    width: 32px;
+    height: 1px;
+    background: var(--ouro);
+  }
+
+  .tag-text {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ouro);
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--preto);
+    margin-bottom: 24px;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--ouro);
+  }
+
+  /* ─── DIREITOS ─── */
+  .direitos { background: var(--branco); }
+
+  .direitos-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 72px;
+  }
+
+  .direitos-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--cinza);
+  }
+
+  .direitos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .direito-card {
+    background: var(--creme);
+    padding: 52px 40px;
+    position: relative;
+    transition: transform 0.3s;
+    overflow: hidden;
+  }
+
+  .direito-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--ouro);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .direito-card:hover { transform: translateY(-6px); }
+  .direito-card:hover::after { transform: scaleX(1); }
+
+  .direito-n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: rgba(184,149,63,0.12);
+    line-height: 1;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .direito-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--preto);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .direito-corpo {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--cinza);
+    margin-bottom: 24px;
+  }
+
+  .direito-lei {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ouro);
+    border: 1px solid rgba(184,149,63,0.3);
+    padding: 7px 14px;
+    display: inline-block;
+  }
+
+  /* ─── PROCESSO ─── */
+  .processo { background: var(--preto); }
+
+  .processo h2 { color: var(--creme); }
+
+  .processo-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(244,240,232,0.4);
+    max-width: 480px;
+    margin-bottom: 72px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+
+  /* linha conectora */
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: calc(12.5%);
+    right: calc(12.5%);
+    height: 1px;
+    background: rgba(184,149,63,0.2);
+    z-index: 0;
+  }
+
+  .step {
+    padding: 0 32px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-dot {
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(184,149,63,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+    background: var(--preto);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--ouro);
+  }
+
+  .step-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--creme);
+    margin-bottom: 12px;
+  }
+
+  .step-corpo {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(244,240,232,0.35);
+  }
+
+  /* ─── CALCULADORA ─── */
+  .calculadora { background: var(--creme); }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 64px;
+  }
+
+  .calc-texto h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--preto);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .calc-texto p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--cinza);
+    margin-bottom: 16px;
+  }
+
+  .calc-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(184,149,63,0.1);
+    border-left: 2px solid var(--ouro);
+    padding: 16px 20px;
+    margin-top: 24px;
+  }
+
+  .calc-aviso p {
+    font-size: 13px;
+    color: var(--cinza);
+    margin: 0;
+  }
+
+  .calc-box {
+    background: var(--preto);
+    padding: 52px;
+  }
+
+  .campo-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ouro);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .campo-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(184,149,63,0.25);
+    padding: 15px 18px;
+    font-size: 16px;
+    color: var(--creme);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    margin-bottom: 28px;
+    outline: none;
+    transition: border-color 0.25s;
+    border-radius: 0;
+  }
+
+  .campo-input:focus { border-color: var(--ouro); }
+
+  .campo-input::placeholder { color: rgba(244,240,232,0.2); }
+
+  .calc-submit {
+    width: 100%;
+    background: var(--ouro);
+    border: none;
+    padding: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--preto);
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    margin-bottom: 24px;
+    transition: background 0.25s;
+  }
+
+  .calc-submit:hover { background: var(--ouro-claro); }
+
+  .calc-resultado {
+    display: none;
+    border: 1px solid rgba(184,149,63,0.25);
+    padding: 28px;
+  }
+
+  .calc-resultado.visivel { display: block; }
+
+  .res-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.4);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .res-valor {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--ouro);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .res-nota {
+    font-size: 11px;
+    color: rgba(244,240,232,0.25);
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+
+  .res-itens {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .res-itens li {
+    font-size: 12px;
+    color: rgba(244,240,232,0.4);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(184,149,63,0.1);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .res-itens li span { color: var(--ouro-claro); }
+
+  /* ─── CONTATO ─── */
+  .contato { background: var(--grafite); }
+
+  .contato h2 { color: var(--creme); }
+
+  .contato-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 64px;
+    align-items: start;
+  }
+
+  .contato-orientacao {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .orientacao-bloco {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,149,63,0.12);
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.25s, background 0.25s;
+  }
+
+  .orientacao-bloco:hover {
+    background: rgba(184,149,63,0.05);
+    border-color: rgba(184,149,63,0.3);
+  }
+
+  .orientacao-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ouro);
+    letter-spacing: 0.15em;
+  }
+
+  .orientacao-bloco h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--creme);
+  }
+
+  .orientacao-bloco p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(244,240,232,0.38);
+  }
+
+  .contato-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--creme);
+    margin-bottom: 16px;
+  }
+
+  .contato-info p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(244,240,232,0.4);
+    margin-bottom: 40px;
+  }
+
+  .contato-canais { display: flex; flex-direction: column; gap: 2px; }
+
+  .canal {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,149,63,0.1);
+    padding: 18px 24px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .canal:hover {
+    background: rgba(184,149,63,0.08);
+    border-color: rgba(184,149,63,0.3);
+  }
+
+  .canal-icon { font-size: 20px; flex-shrink: 0; }
+
+  .canal-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--creme);
+    margin-bottom: 2px;
+  }
+
+  .canal-info small {
+    font-size: 11px;
+    color: rgba(244,240,232,0.35);
+    letter-spacing: 0.05em;
+  }
+
+  /* formulário */
+  .form-contato { display: flex; flex-direction: column; gap: 2px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+
+  .form-campo { display: flex; flex-direction: column; }
+
+  .form-campo label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.35);
+    padding: 0 18px;
+    padding-top: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,149,63,0.12);
+    border-bottom: none;
+  }
+
+  .form-campo input,
+  .form-campo select,
+  .form-campo textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,149,63,0.12);
+    padding: 12px 18px 14px;
+    font-size: 15px;
+    color: var(--creme);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    border-radius: 0;
+    -webkit-appearance: none;
+  }
+
+  .form-campo select option { background: var(--grafite); color: var(--creme); }
+
+  .form-campo input:focus,
+  .form-campo select:focus,
+  .form-campo textarea:focus {
+    border-color: rgba(184,149,63,0.5);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .form-campo input::placeholder,
+  .form-campo textarea::placeholder { color: rgba(244,240,232,0.2); }
+
+  .form-campo textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    background: var(--ouro);
+    border: none;
+    padding: 20px 48px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--preto);
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    align-self: flex-start;
+    margin-top: 16px;
+    transition: background 0.25s, transform 0.25s;
+  }
+
+  .form-submit:hover { background: var(--ouro-claro); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--preto);
+    padding: 48px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid rgba(184,149,63,0.15);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--creme);
+  }
+
+  .footer-logo span { color: var(--ouro); }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.25);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--ouro); }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(244,240,232,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── WHATSAPP FLUTUANTE ─── */
+  .wa {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #1a1a1a;
+    border: 1px solid rgba(37,211,102,0.3);
+    padding: 14px 24px 14px 20px;
+    text-decoration: none;
+    transition: border-color 0.25s, transform 0.25s;
+    animation: pulseWa 3s infinite;
+  }
+
+  .wa:hover {
+    border-color: rgba(37,211,102,0.7);
+    transform: translateY(-3px);
+    animation: none;
+  }
+
+  @keyframes pulseWa {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.15); }
+    50% { box-shadow: 0 0 0 8px rgba(37,211,102,0); }
+  }
+
+  .wa-icon {
+    width: 24px;
+    height: 24px;
+    fill: #25D366;
+    flex-shrink: 0;
+  }
+
+  .wa-label {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wa-label strong {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--creme);
+    letter-spacing: 0.05em;
+  }
+
+  .wa-label small {
+    font-size: 10px;
+    color: rgba(244,240,232,0.35);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── RESPONSIVO ─── */
+  @media (max-width: 1024px) {
+    nav { padding: 0 40px; }
+    .nav-links { display: none; }
+    .section { padding: 80px 40px; }
+    .faixa { padding: 0 40px; }
+    .faixa-inner { flex-direction: column; }
+    .faixa-bloco + .faixa-bloco { border-left: none; border-top: 1px solid rgba(17,16,16,0.15); margin-left: 0; padding-left: 0; margin-top: 0; padding-top: 32px; }
+    .hero { padding: 120px 40px 80px; }
+    .hero-ornament { display: none; }
+    .hero-stats { right: 40px; bottom: 40px; }
+    .direitos-intro { grid-template-columns: 1fr; gap: 24px; }
+    .direitos-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 2px; }
+    .steps::before { display: none; }
+    .calc-grid { grid-template-columns: 1fr; gap: 48px; }
+    .contato-grid { grid-template-columns: 1fr; gap: 48px; }
+    footer { padding: 40px; flex-direction: column; align-items: flex-start; }
+    .footer-links { flex-wrap: wrap; }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 44px; }
+    .hero-stats { display: none; }
+    .steps { grid-template-columns: 1fr; }
+    .direitos-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .calc-box { padding: 36px 28px; }
+    .wa { bottom: 20px; right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Assessoria <span>Imobiliária</span></div>
+  <ul class="nav-links">
+    <li><a href="#direitos">Seus Direitos</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#calcular">Simular Valor</a></li>
+    <li><a href="#contato" class="nav-cta">Falar Agora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-lines">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="hero-ornament"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Assessoria Imobiliária</span>
+    </div>
+
+    <h1>Seu imóvel<br>atrasou<br><em>mais de 180 dias?</em></h1>
+
+    <p class="hero-sub">
+      A construtora tem obrigação legal de indenizá-lo. Multa contratual, 
+      ressarcimento de aluguéis e danos morais — conheça seus direitos 
+      e saiba exatamente quanto pode receber.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contato" class="btn-primary">
+        Verificar meu caso gratuitamente
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#calcular" class="btn-secondary">Simular quanto posso receber →</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">1%</span>
+      <span class="hero-stat-label">ao mês de multa</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">180</span>
+      <span class="hero-stat-label">dias de tolerância</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">4</span>
+      <span class="hero-stat-label">formas de ressarcimento</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAIXA -->
+<div class="faixa">
+  <div class="faixa-inner">
+    <div class="faixa-bloco">
+      <span class="faixa-icon">🔍</span>
+      <div class="faixa-texto">
+        <strong>Análise criteriosa do seu caso</strong>
+        <span>Avaliação detalhada de cada documento e prazo contratual</span>
+      </div>
+    </div>
+    <div class="faixa-bloco">
+      <span class="faixa-icon">📋</span>
+      <div class="faixa-texto">
+        <strong>Análise sem compromisso</strong>
+        <span>Avalie seu caso sem compromisso</span>
+      </div>
+    </div>
+    <div class="faixa-bloco">
+      <span class="faixa-icon">🏛️</span>
+      <div class="faixa-texto">
+        <strong>Fundamento legal sólido</strong>
+        <span>Lei nº 4.591/64 — direito expresso e automático</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIREITOS -->
+<section class="section direitos" id="direitos">
+  <div class="direitos-intro">
+    <div>
+      <div class="tag"><div class="tag-line"></div><span class="tag-text">O que você pode receber</span></div>
+      <h2>Tudo o que você<br><em>pode receber</em><br>está garantido em lei</h2>
+    </div>
+    <p class="direitos-desc">
+      Se a sua construtora atrasou a entrega além do prazo de tolerância de 180 dias 
+      previsto em contrato, a lei garante expressamente o seu direito a ser 
+      ressarcido. Não se trata de favor — é uma obrigação legal que independe 
+      de negociação.
+    </p>
+  </div>
+
+  <div class="direitos-grid">
+    <!-- Card 1 -->
+    <div class="direito-card">
+      <span class="direito-n">01</span>
+      <h3 class="direito-titulo">Multa Legal pelo Atraso</h3>
+      <p class="direito-corpo">
+        Para cada mês de atraso após os 180 dias de tolerância, você tem direito 
+        a receber 1% do valor total que pagou à incorporadora, calculado 
+        <em>pro rata die</em> e devidamente corrigido monetariamente.
+      </p>
+      <span class="direito-lei">Art. 43-A, §2º — Lei nº 4.591/64</span>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="direito-card">
+      <span class="direito-n">02</span>
+      <h3 class="direito-titulo">Danos Materiais — Reembolso de Aluguel</h3>
+      <p class="direito-corpo">
+        Pagou aluguel durante o período em que deveria estar no seu imóvel? 
+        Todos esses valores são ressarcíveis. A jurisprudência é firme: 
+        a privação do uso do bem pelo atraso injustificado gera dano material 
+        real, que deve ser integralmente restituído ao adquirente prejudicado.
+      </p>
+      <span class="direito-lei">Arts. 389 e 395 — Código Civil</span>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="direito-card">
+      <span class="direito-n">03</span>
+      <h3 class="direito-titulo">Danos Morais pelo Inadimplemento</h3>
+      <p class="direito-corpo">
+        O sofrimento causado pela incerteza, os sucessivos atrasos sem explicação 
+        e a frustração de projetos pessoais e familiares constituem dano moral 
+        indenizável. O Tribunal de Justiça de Minas Gerais reconhece 
+        reiteradamente esse direito nos casos de atraso na entrega de imóveis.
+      </p>
+      <span class="direito-lei">CDC + Jurisprudência consolidada TJMG</span>
+    </div>
+    <!-- Card 4 -->
+    <div class="direito-card">
+      <span class="direito-n">04</span>
+      <h3 class="direito-titulo">Restituição — Evolução de Obra</h3>
+      <p class="direito-corpo">
+        Os encargos cobrados a título de "evolução de obra" só são devidos até 
+        o prazo contratual de entrega. Superado esse prazo, os valores pagos 
+        indevidamente durante o período de atraso devem ser restituídos ao 
+        adquirente, com correção monetária.
+      </p>
+      <span class="direito-lei">Responsabilidade do incorporador — CDC</span>
+    </div>
+  </div>
+</section>
+<section class="section processo" id="como-funciona">
+  <div class="tag"><div class="tag-line"></div><span class="tag-text" style="color:var(--ouro)">Processo simples</span></div>
+  <h2>Como funciona<br><em>sua assessoria</em></h2>
+  <p class="processo-desc">
+    Do primeiro contato à resolução do seu caso, atuamos com agilidade 
+    e transparência em cada etapa.
+  </p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-dot">1</div>
+      <h4 class="step-titulo">Análise gratuita</h4>
+      <p class="step-corpo">Você nos envia o contrato e as informações do atraso. Avaliamos o caso sem custo e informamos o potencial de recuperação.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">2</div>
+      <h4 class="step-titulo">Reunião de documentos</h4>
+      <p class="step-corpo">Orientamos quais documentos são necessários: contrato, comprovantes de pagamento, recibos de aluguel e comunicações com a construtora.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">3</div>
+      <h4 class="step-titulo">Proposta extrajudicial</h4>
+      <p class="step-corpo">Sempre buscamos primeiro uma solução consensual com a construtora, visando a resolução mais rápida e eficiente do caso.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">4</div>
+      <h4 class="step-titulo">Suporte jurídico completo</h4>
+      <p class="step-corpo">Caso a construtora não apresente proposta justa, contamos com uma equipe jurídica à disposição para auxiliá-lo em todas as etapas necessárias.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="section calculadora" id="calcular">
+  <div class="tag"><div class="tag-line"></div><span class="tag-text">Estimativa de valor</span></div>
+  <h2>Calcule quanto<br><em>você pode receber</em></h2>
+
+  <div class="calc-grid">
+    <div class="calc-texto">
+      <h3>Uma estimativa para você ter clareza</h3>
+      <p>
+        Insira os dados básicos do seu contrato para ter uma estimativa do valor 
+        que você tem direito a receber. O cálculo considera a multa legal de 1% 
+        ao mês sobre o valor pago, proporcional aos meses de atraso.
+      </p>
+      <p>
+        Esse é apenas um parâmetro inicial. O valor real pode ser superior, 
+        pois inclui correção monetária, reembolso de aluguel, restituição de 
+        encargos de evolução de obra e danos morais — 
+        que são analisados individualmente em cada caso.
+      </p>
+      <div class="calc-aviso">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8953f" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>Cálculo meramente estimativo, com base na multa do Art. 43-A §2º da Lei nº 4.591/64. Não constitui parecer jurídico.</p>
+      </div>
+    </div>
+
+    <div class="calc-box">
+      <label class="campo-label" for="valor-pago">Valor total pago à construtora (R$)</label>
+      <input class="campo-input" type="number" id="valor-pago" placeholder="Ex: 200000">
+
+      <label class="campo-label" for="meses-atraso">Meses de atraso além dos 180 dias</label>
+      <input class="campo-input" type="number" id="meses-atraso" placeholder="Ex: 11" min="1" max="60">
+
+      <label class="campo-label" for="aluguel">Aluguel pago por mês durante o atraso (R$) — opcional</label>
+      <input class="campo-input" type="number" id="aluguel" placeholder="Ex: 1500">
+
+      <label class="campo-label" for="evolucao">Encargos de evolução de obra pagos no período (R$ total) — opcional</label>
+      <input class="campo-input" type="number" id="evolucao" placeholder="Ex: 9987">
+
+      <button class="calc-submit" onclick="calcular()">Calcular estimativa</button>
+
+      <div class="calc-resultado" id="resultado">
+        <span class="res-label">Estimativa de valores a receber</span>
+        <span class="res-valor" id="res-total"></span>
+        <ul class="res-itens">
+          <li>Multa legal (1% a.m.) <span id="res-multa"></span></li>
+          <li id="li-aluguel" style="display:none">Reembolso de aluguel <span id="res-aluguel"></span></li>
+          <li id="li-evolucao" style="display:none">Restituição — evolução de obra <span id="res-evolucao"></span></li>
+          <li>Danos morais* <span>A apurar</span></li>
+        </ul>
+        <p class="res-nota">* Danos morais são estimados individualmente. O valor real pode ser superior após análise completa e correção monetária.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section contato" id="contato">
+  <div class="tag"><div class="tag-line"></div><span class="tag-text" style="color:var(--ouro)">Fale conosco</span></div>
+  <h2 style="color:var(--creme)">Verificar seu caso<br><em>é gratuito</em></h2>
+
+  <div class="contato-grid">
+    <div class="contato-info">
+      <h3>Entre em contato agora</h3>
+      <p>
+        Envie os dados básicos do seu caso. Nossa equipe entra em contato 
+        rapidamente para orientá-lo sem custo e sem compromisso.
+      </p>
+
+      <div class="contato-canais">
+        <a href="https://wa.me/5531998705635" class="canal" target="_blank">
+          <span class="canal-icon">💬</span>
+          <div class="canal-info">
+            <strong>WhatsApp</strong>
+            <small>Resposta rápida · (31) 9 9870-5635</small>
+          </div>
+        </a>
+        <a href="https://wa.me/5531986703978" class="canal" target="_blank">
+          <span class="canal-icon">💬</span>
+          <div class="canal-info">
+            <strong>WhatsApp 2</strong>
+            <small>Resposta rápida · (31) 9 8670-3978</small>
+          </div>
+        </a>
+        <a href="mailto:carlosmagnojr.adv@gmail.com" class="canal">
+          <span class="canal-icon">✉️</span>
+          <div class="canal-info">
+            <strong>E-mail</strong>
+            <small>carlosmagnojr.adv@gmail.com</small>
+          </div>
+        </a>
+        <a href="tel:+5531998705635" class="canal">
+          <span class="canal-icon">📞</span>
+          <div class="canal-info">
+            <strong>Telefone</strong>
+            <small>(31) 9 9870-5635 · Seg–Sex, 9h–18h</small>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contato-orientacao">
+      <div class="orientacao-bloco">
+        <span class="orientacao-num">01</span>
+        <h4>Entre em contato</h4>
+        <p>Envie uma mensagem pelo WhatsApp ou e-mail com os dados básicos do seu contrato e o período de atraso.</p>
+      </div>
+      <div class="orientacao-bloco">
+        <span class="orientacao-num">02</span>
+        <h4>Análise do caso</h4>
+        <p>Nossa equipe avalia o contrato, os prazos e os valores pagos para calcular com precisão tudo o que você tem a receber.</p>
+      </div>
+      <div class="orientacao-bloco">
+        <span class="orientacao-num">03</span>
+        <h4>Orientação completa</h4>
+        <p>Você recebe um retorno claro, objetivo e sem compromisso sobre os próximos passos para a recuperação dos seus valores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Assessoria <span>Imobiliária</span></div>
+  <ul class="footer-links">
+    <li><a href="#direitos">Seus Direitos</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#calcular">Simular Valor</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 — Assessoria Imobiliária</span>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/5531998705635" class="wa" target="_blank">
+  <svg class="wa-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <div class="wa-label">
+    <strong>Fale pelo WhatsApp</strong>
+    <small>Análise gratuita do caso</small>
+  </div>
+</a>
+
+<script>
+  function formatBRL(valor) {
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function calcular() {
+    const valorPago = parseFloat(document.getElementById('valor-pago').value);
+    const meses = parseFloat(document.getElementById('meses-atraso').value);
+    const aluguel = parseFloat(document.getElementById('aluguel').value) || 0;
+    const evolucao = parseFloat(document.getElementById('evolucao').value) || 0;
+
+    if (!valorPago || valorPago <= 0 || !meses || meses <= 0) {
+      alert('Por favor, preencha o valor pago e os meses de atraso.');
+      return;
+    }
+
+    const multa = valorPago * 0.01 * meses;
+    const totalAluguel = aluguel * meses;
+    const total = multa + totalAluguel + evolucao;
+
+    document.getElementById('res-multa').textContent = formatBRL(multa);
+    document.getElementById('res-total').textContent = formatBRL(total);
+
+    const liAluguel = document.getElementById('li-aluguel');
+    if (aluguel > 0) {
+      document.getElementById('res-aluguel').textContent = formatBRL(totalAluguel);
+      liAluguel.style.display = 'flex';
+    } else {
+      liAluguel.style.display = 'none';
+    }
+
+    const liEvolucao = document.getElementById('li-evolucao');
+    if (evolucao > 0) {
+      document.getElementById('res-evolucao').textContent = formatBRL(evolucao);
+      liEvolucao.style.display = 'flex';
+    } else {
+      liEvolucao.style.display = 'none';
+    }
+
+    document.getElementById('resultado').classList.add('visivel');
+  }
+
+  function enviarFormulario(e) {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value;
+    const tel = document.getElementById('telefone').value;
+    const emp = document.getElementById('empreendimento').value;
+    const msg = `Olá! Meu nome é ${nome}. Tenho interesse em analisar meu caso de atraso na entrega do imóvel: ${emp}. Telefone: ${tel}`;
+    const url = `https://wa.me/5531999999999?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  // scroll suave com offset para nav fixa
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
